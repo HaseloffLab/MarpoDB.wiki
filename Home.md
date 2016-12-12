@@ -6,4 +6,4 @@ This Wiki is divided into three sections:
 
 [Data compilation](https://github.com/HaseloffLab/MarpoDB/wiki/Data-compilation)
 
-[Server setup](https://github.com/HaseloffLab/MarpoDB/wiki/)
+[Server setup](https://github.com/HaseloffLab/MarpoDB/wiki/Server-setup)
