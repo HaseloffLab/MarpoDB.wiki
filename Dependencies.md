@@ -180,14 +180,16 @@ echo "export LD_LIBRARY_PATH=$POSTGRESQL/lib:$LD_LIBRARY_PATH" > ~/.ldpaths
 Now lets try to set up the server and create a psql database with appropriate credentials. Change [DATABASE NAME] to a desired name.
 
 ```bash
-## Lest start postgres and make a database and a user
+## Lest start postgres
 initdb -D ~/var/ -U postgres
 pg_ctl -D ~/var/ -l logfile start
+```
 
-# Create a database and provide credentials for the user. Change [DATABASE NAME]. 
-The current user will be defined as the Database owner ($USER).
+Create a database and provide credentials for the user. Change [DATABASE NAME]. The current user will be defined as the Database owner ($USER).
+```bash
 psql -U postgres -v v1=$USER -f psql/credentials.sql -v v2=[DATABASE NAME]
 ```
+
 #### Psycopg python library compilation from source (http://initd.org/psycopg/)
 ```bash
 # psycopg from source
