@@ -2,8 +2,8 @@
 
 This Wiki is divided into three sections:
 
-# Dependencies installation
+[Dependencies installation](https://github.com/HaseloffLab/MarpoDB/wiki/Dependencies)
 
-# Data compilation
+[Data compilation](https://github.com/HaseloffLab/MarpoDB/wiki/Data-compilation)
 
-# Server setup and others
+[Server setup and others](https://github.com/HaseloffLab/MarpoDB/wiki/)
