@@ -1,4 +1,4 @@
-Welcome to the MarpoDB wiki!
+# Welcome to the MarpoDB wiki!
 
 This Wiki is divided into three sections:
 
