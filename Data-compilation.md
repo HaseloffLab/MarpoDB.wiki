@@ -2,6 +2,7 @@
 
 ### Map gene-coding transcribed genes to genome 
 Point the addSequences.sh script to the transcriptome and genome files, include a DATABASE name and the number of threads that the script can use.  
+
 This will run ORF prediction, mapping of ORF containing transcripts to the genome and definition of features in the genomic loci. Afterwards, a mapped ORF FASTA file, its peptide translation FASTA file and a mapping file will be generated.
 ```bash
 cd $BASE
