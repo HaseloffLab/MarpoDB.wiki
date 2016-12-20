@@ -1,7 +1,7 @@
 ## Start the server
 Start the server. Only be sure that the port is accepting connections and accesible.
 ```bash
-cd $BASE
+# Go to server directory
 cd server
 python server.py
 ```
