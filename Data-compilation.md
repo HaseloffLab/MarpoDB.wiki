@@ -41,6 +41,6 @@ nohup sh annotate.sh [NUMBER_OF_THREADS] [COVERAGE_THRESHOLD] [IDENTITY_THRESHOL
 sh load.sh [DATABASE_NAME]
 ```
 
-Next step, running the server
+Next step, running the [server](https://github.com/HaseloffLab/MarpoDB/wiki/Server-setup).
 
 Contact Bernardo Pollak (bp358[at]cam[dot]ac[dot]uk) or Mihails Delmans (md565[at]cam[dot]ac[dot]uk) in the event of problems.
