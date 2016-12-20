@@ -1,15 +1,16 @@
-## Bioinformatics software and required databases
+# Bioinformatics software and required databases
 
-### Installation scripts
+## Installation scripts
 A wrapper script for installing dependencies is provided in dependencies.sh, but if anything fails, try the step-by-step approach. Only parameter is database name.
 
 ```bash
 # Go to bash first
 bash
+cd install
 nohup sh dependencies.sh [DATABASE NAME]
 ```
 
-### Step-by-step approach
+## Step-by-step approach
 
 Let's set up the directory structure and environmental path variables:
 
@@ -44,9 +45,9 @@ DATA=$(pwd)
 cd $BASE
 ```
 
-### Software:
+## Software:
 
-#### TransDecoder (part of the Trinity pipeline by Brian Hass -https://github.com/TransDecoder/TransDecoder/releases)
+### TransDecoder (part of the Trinity pipeline by Brian Hass -https://github.com/TransDecoder/TransDecoder/releases)
 ```bash
 ## TransDecoder
 cd $SRC
@@ -60,7 +61,7 @@ echo "export PATH=$PATH:$TRANSDECODER" > ~/.paths
 echo "Unless errors appeared, TransDecoder successfully installed"
 ```
 
-#### BLAST-2.2.27 (specific version in ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.2.27/ - https://www.ncbi.nlm.nih.gov/books/NBK279690/)
+### BLAST-2.2.27 (specific version in ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.2.27/ - https://www.ncbi.nlm.nih.gov/books/NBK279690/)
 ```bash
 ## BLAST 2.2.27
 cd $SRC
@@ -74,7 +75,7 @@ echo "Unless errors appeared, BLAST 2.2.27 successfully installed"
 
 ```
 
-#### HMMR (http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
+### HMMR (http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 ```bash
 ## HMMR
 cd $SRC
@@ -94,7 +95,7 @@ echo "Unless errors appeared, HMMR successfully installed"
 
 Now we'll download 3rd party databases and put them in the data/ directory
 
-#### Uniprot (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
+### Uniprot (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
 
 You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. To do this go to http://www.uniprot.org/uniprot/#orgViewBy. Then, find you taxonomy level and click. Finally choose "Map to - UniProtKB" on the left side panel. Place the file in the data/Uniprot/ directory and rename it to uniprot.fasta .
 
@@ -115,7 +116,7 @@ mkdir Uniprot
 mv uniprot.fasta Uniprot/
 ```
 
-#### Pfam-A (check most recent release hmm version - http://pfam.xfam.org FTP tab)
+### Pfam-A (check most recent release hmm version - http://pfam.xfam.org FTP tab)
 ```bash
 ## Pfam
 cd $DATA
@@ -125,7 +126,7 @@ mkdir Pfam
 mv Pfam-A.hmm Pfam/
 ```
 
-#### pip (python installer) and setting up virtualenv
+### pip (python installer) and setting up virtualenv
 ```bash
 # pip
 easy_install --user pip
@@ -144,7 +145,7 @@ source ~/ENV/bin/activate
 echo "source ~/ENV/bin/activate" >> ~/.bashrc
 ```
 
-#### python libraries
+### python libraries
 ```bash
 # python libraries to ~/ENV virtualenvironment
 cd $BASE
@@ -154,11 +155,19 @@ pip install -r requirements.txt
 
 In case anything fails, go to the original source and read the documentation. Errors may be due to new releases or compilation errors but should be straightforward to determine.
 
-### Problematic libraries and software
+### PartsDB python library
+```bash
+cd $SRC
+git clone https://github.com/HaseloffLab/PartsDB
+cd PartsDB
+pip install .
+```
+
+## Problematic libraries and software
 
 These ones have some issues locating system libraries and might generate errors in older distributions. We provide simple "hacks" to get them up an running but in the case you encounter any errors you might want to google the ways around them...
 
-#### PostgreSQL (check most recent release - https://www.postgresql.org/download/ . For this tutorial we'll compile from source)
+### PostgreSQL (check most recent release - https://www.postgresql.org/download/ . For this tutorial we'll compile from source)
 ```bash
 # PostgreSQL 
 cd $SRC
@@ -187,10 +196,11 @@ pg_ctl -D ~/var/ -l logfile start
 
 Create a database and provide credentials for the user. Change [DATABASE NAME]. The current user will be defined as the Database owner ($USER).
 ```bash
+cd $BASE
 psql -U postgres -v v1=$USER -f psql/credentials.sql -v v2=[DATABASE NAME]
 ```
 
-#### Psycopg python library compilation from source (http://initd.org/psycopg/)
+### Psycopg python library compilation from source (http://initd.org/psycopg/)
 ```bash
 # psycopg from source
 cd $SRC
@@ -204,7 +214,7 @@ export PYTHONPATH=${PYTHONPATH}:$PYTHONP
 echo "export PYTHONPATH=${PYTHONPATH}:$PYTHONP" > ~/.pypaths
 ```
 
-#### Splign and Compart (NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI
+### Splign and Compart (NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI
 ```bash
 cd $SRC
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/splign/linux-i64/splign.tar.gz --user anonymous: -o splign.tar.gz
@@ -223,9 +233,10 @@ echo "Unless errors appeared, Splign and compart successfully installed"
 If splign complains about not being able to find libpcre.so.0 do:
 
 ```bash
-LIBPCRE=$(locate libpcre.so. | head -1)		
-cp $LIBPCRE .										
-mv libpcre.so.3 libpcre.so.0					
+LIBPCRE=$(locate libpcre.so | head -1)		
+cp $LIBPCRE .								
+LIBPCRE=$(ls libpcre*)
+mv $LIBPCRE libpcre.so.0					
 export LD_LIBRARY_PATH=$BINS:$LD_LIBRARY_PATH
 echo "export LD_LIBRARY_PATH=$BINS:$LD_LIBRARY_PATH" ~/.ldpaths
 ```
@@ -290,4 +301,4 @@ export PATH=$PATH:$INTERPRO
 echo "export PATH=$PATH:$INTERPRO" > ~/.paths
 ```
 
-Finally, you'll need to change some parameters in the interproscan.properties file to enable/disable the look-up table service and threads, etc...
+Finally, you'll need to change some parameters in the interproscan.properties file to enable/disable the look-up table service, assign buffers and number of threads, etc...
