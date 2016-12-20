@@ -1,5 +1,3 @@
-# Data compilation
-
 Four scripts are provided in the `install` directory to detach sections from possible issues that might arise: 
 1 - map.sh, 2 - initialise.sh, 3 - annotate.sh, 4 - load.sh
 
