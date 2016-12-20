@@ -17,7 +17,7 @@ def help():
 ```
 The application root address (http://marpodb.io/help), yields the instruction for the template engine to include the `help.html` into `layout.html`.
 
-In layout.html, after the `<head>`, the container `<div>` will include the appropriate template defined in the application route:
+In `layout.html`, after the `<head>`, the container `<div>` will include the appropriate template defined in the application route:
 ```html
 <div id="container" class="container">
 ...
@@ -25,7 +25,7 @@ In layout.html, after the `<head>`, the container `<div>` will include the appro
 {% endblock %}
 </div>
 ```
-In help.html:
+In `help.html`:
 ```html
 {% extends "layout.html" %}
 {% block content %}
