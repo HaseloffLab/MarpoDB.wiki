@@ -32,7 +32,7 @@ Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, 
 You should probably leave this running and go for a holiday in the meantime.
 
 ```bash
-nohup sh annotate.sh [NUMBER_OF_THREADS] [COVERAGE_THRESHOLD] [IDENTITY_THRESHOLD]
+nohup sh annotate.sh [NUMBER_OF_THREADS] [COVERAGE_THRESHOLD] [IDENTITY_THRESHOLD] &
 ```
 
 ## load.sh - Load annotations to database
