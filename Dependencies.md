@@ -47,7 +47,8 @@ cd $BASE
 
 ## Software:
 
-### TransDecoder (part of the Trinity pipeline by Brian Hass -https://github.com/TransDecoder/TransDecoder/releases)
+### TransDecoder 
+(part of the Trinity pipeline by Brian Hass -https://github.com/TransDecoder/TransDecoder/releases)
 ```bash
 ## TransDecoder
 cd $SRC
@@ -61,7 +62,8 @@ echo "export PATH=$PATH:$TRANSDECODER" > ~/.paths
 echo "Unless errors appeared, TransDecoder successfully installed"
 ```
 
-### BLAST-2.2.27 (specific version in ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.2.27/ - https://www.ncbi.nlm.nih.gov/books/NBK279690/)
+### BLAST-2.2.27 
+(specific version in ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.2.27/ - https://www.ncbi.nlm.nih.gov/books/NBK279690/)
 ```bash
 ## BLAST 2.2.27
 cd $SRC
@@ -75,7 +77,8 @@ echo "Unless errors appeared, BLAST 2.2.27 successfully installed"
 
 ```
 
-### HMMR (http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
+### HMMR 
+(http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 ```bash
 ## HMMR
 cd $SRC
@@ -95,14 +98,15 @@ echo "Unless errors appeared, HMMR successfully installed"
 
 Now we'll download 3rd party databases and put them in the data/ directory
 
-### Uniprot (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
+### Uniprot 
+(TreMBLe and Swissprot - http://www.uniprot.org/downloads)
 
 You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. To do this go to http://www.uniprot.org/uniprot/#orgViewBy. Then, find you taxonomy level and click. Finally choose "Map to - UniProtKB" on the left side panel. Place the file in the data/Uniprot/ directory and rename it to uniprot.fasta .
 
 Otherwise just do:
 
 ```bash
-## Uniprot - build your own taxonomy database or just download the whole thing 
+## Uniprot (build your own taxonomy database or just download the whole thing)
 # (16Gb, 30Gb decompressed for Trembl and 85Mb for Swissprot)
 cd $DATA
 wget ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.fasta.gz
@@ -116,7 +120,8 @@ mkdir Uniprot
 mv uniprot.fasta Uniprot/
 ```
 
-### Pfam-A (check most recent release hmm version - http://pfam.xfam.org FTP tab)
+### Pfam-A 
+(check most recent release hmm version - http://pfam.xfam.org FTP tab)
 ```bash
 ## Pfam
 cd $DATA
@@ -145,7 +150,7 @@ source ~/ENV/bin/activate
 echo "source ~/ENV/bin/activate" >> ~/.bashrc
 ```
 
-### python libraries
+### Python libraries
 ```bash
 # python libraries to ~/ENV virtualenvironment
 cd $BASE
@@ -155,7 +160,7 @@ pip install -r requirements.txt
 
 In case anything fails, go to the original source and read the documentation. Errors may be due to new releases or compilation errors but should be straightforward to determine.
 
-### PartsDB python library
+### PartsDB python library (from Github)
 ```bash
 cd $SRC
 git clone https://github.com/HaseloffLab/PartsDB
@@ -167,7 +172,8 @@ pip install .
 
 These ones have some issues locating system libraries and might generate errors in older distributions. We provide simple "hacks" to get them up an running but in the case you encounter any errors you might want to google the ways around them...
 
-### PostgreSQL (check most recent release - https://www.postgresql.org/download/ . For this tutorial we'll compile from source)
+### PostgreSQL 
+(check most recent release - https://www.postgresql.org/download/ . For this tutorial we'll compile from source)
 ```bash
 # PostgreSQL 
 cd $SRC
@@ -214,7 +220,8 @@ export PYTHONPATH=${PYTHONPATH}:$PYTHONP
 echo "export PYTHONPATH=${PYTHONPATH}:$PYTHONP" > ~/.pypaths
 ```
 
-### Splign and Compart (NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI
+### Splign and Compart 
+(NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI
 ```bash
 cd $SRC
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/splign/linux-i64/splign.tar.gz --user anonymous: -o splign.tar.gz
