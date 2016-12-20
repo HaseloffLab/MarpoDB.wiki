@@ -35,14 +35,12 @@ You should probably leave this running and go for a holiday in the meantime.
 nohup sh annotate.sh [NUMBER_OF_THREADS] [COVERAGE_THRESHOLD] [IDENTITY_THRESHOLD]
 ```
 
-## Load annotations to database
-```bash
-Load annotations...
-```
-Cleanup InterpoScan results HTML files for loading directly into the webapp.
+## load.sh - Load annotations to database
 
 ```bash
-# in process
+sh load.sh [DATABASE_NAME]
 ```
+
+Next step, running the server
 
 Contact Bernardo Pollak (bp358[at]cam[dot]ac[dot]uk) or Mihails Delmans (md565[at]cam[dot]ac[dot]uk) in the event of problems.
