@@ -1,10 +1,15 @@
 ## Data compilation
 
-### Map gene-coding transcribed genes to genome 
-This will run ORF prediction, mapping of ORF containing transcripts to the genome and definition of features in the genomic loci. Afterwards, a mapped ORF FASTA file, its peptide translation FASTA file and a mapping file will be generated.
+Four scripts are provided in the install directory to detach sections from possible issues that might arise: 
+1 - map.sh
+2 - initialise.sh
+3 - annotate.sh
+4 - load.sh
 
+### Map.sh - Map protein-coding transcribed genes to genome 
+This script will run ORF prediction, then map those ORF-containing transcripts to the genome, and generate gene-features for each genomic loci. Four files will be generated in the data/mapping directory.
 
-Point the addSequences.sh script to the transcriptome and genome files, include a DATABASE name and the number of threads that the script can use.
+Point the map.sh script to the transcriptome and genome files, include a DATABASE name and the number of threads that the script can use.
 ```bash
 cd $BASE
 nohup sh addSequences.sh [TRANSCRIPTS FILE] [GENOME FILE] [DATABASE NAME] [NUMBER OF THREADS] &
