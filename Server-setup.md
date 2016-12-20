@@ -15,7 +15,7 @@ For example in:
 def help():
 	return render_template("help.html", title='Help')
 ```
-The application root address (http://marpodb.io/help), yields the instruction for the template engine to include the help.html into layout.html. 
+The application root address (http://marpodb.io/help), yields the instruction for the template engine to include the `help.html` into `layout.html`.
 
 In layout.html, after the `<head>`, the container `<div>` will include the appropriate template defined in the application route:
 ```html
