@@ -1,4 +1,4 @@
-# Bioinformatics software and required databases
+# Bioinformatics software and databases
 
 ## Installation scripts
 A wrapper script for installing dependencies is provided in dependencies.sh, but if anything fails, try the step-by-step approach. Only parameter is database name.
@@ -221,7 +221,7 @@ echo "export PYTHONPATH=${PYTHONPATH}:$PYTHONP" > ~/.pypaths
 ```
 
 ### Splign and Compart 
-(NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI
+(NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI)
 ```bash
 cd $SRC
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/splign/linux-i64/splign.tar.gz --user anonymous: -o splign.tar.gz
@@ -255,7 +255,8 @@ splign -help | head -20
 echo "Unless errors appeared, Splign and compart successfully installed"
 ```
 
-#### InterproScan (5Gb - Check the requirements in https://github.com/ebi-pf-team/interproscan/wiki)
+### InterproScan 
+(5Gb - Check the requirements in https://github.com/ebi-pf-team/interproscan/wiki)
 The lastest version of InterproScan uses a JAVA 1.8, be sure to select the appropriate InterproScan version so that you won't run into any problems running it.
 
 ```bash
