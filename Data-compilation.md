@@ -6,6 +6,8 @@ Four scripts are provided in the `install` directory to detach sections from pos
 ```bash
 # Ensure you are in bash in the ENV
 bash
+# go to the install directory 
+cd install
 ```
 
 ## map.sh - Map protein-coding transcribed genes to genome 
