@@ -43,4 +43,5 @@ sh load.sh [DATABASE_NAME]
 
 Next step, running the [server](https://github.com/HaseloffLab/MarpoDB/wiki/Server-setup).
 
+--
 Contact Bernardo Pollak (bp358[at]cam[dot]ac[dot]uk) or Mihails Delmans (md565[at]cam[dot]ac[dot]uk) in the event of problems.
