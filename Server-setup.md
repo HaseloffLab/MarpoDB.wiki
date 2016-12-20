@@ -1,4 +1,3 @@
-
 ## Start the server
 Start the server. Only be sure that the port is accepting connections and accesible.
 ```bash
@@ -7,9 +6,15 @@ cd server
 python server.py
 ```
 
-## App description
-Here we provide a description of how the webapp is tied together, how the javascript is controlling the app behaviour and how the app connects to the database and passes the variables to the frontend.
+### server.py - Flask, PartsDB & Jinja2 app
+This is were the Flask application handles the server requests. Database connections are performed through [PartsDB](https://github.com/HaseloffLab/PartsDB) and redirects are rendered through the template engine [Jinja2](http://jinja.pocoo.org/docs/dev/). The frontend is generated primarily by the layout.html file (in the templates directory) which includes the corresponding template. Each template loads required Javascript libraries and yields the webpage.
 
-### Server.py - Flask & Jinja2 app
-Here is were all server requests are handled
-### Javascript
+For example in:
+```python
+@app.route('/help')
+def help():
+	return render_template("help.html", title='Help')
+```
+The application root address (http://marpodb.io/help), yields the instruction for the template engine to include the help.html into layout.html. 
+
+See [PartsDB](https://github.com/HaseloffLab/PartsDB) to see how to perform queries to the database.
