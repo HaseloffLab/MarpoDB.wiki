@@ -4,10 +4,11 @@
 A wrapper script for installing dependencies is provided in dependencies.sh, but if anything fails, try the step-by-step approach. Only parameter is database name.
 
 ```bash
-# Go to bash first
+# Ensure you are in bash
 bash
+# Go to install directory
 cd install
-nohup sh dependencies.sh [DATABASE NAME]
+nohup sh dependencies.sh [DATABASE_NAME]
 ```
 
 ## Step-by-step approach
