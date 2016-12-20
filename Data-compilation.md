@@ -29,7 +29,7 @@ sh initialise.sh [DATABASE_NAME]
 ```
 
 ## annotate.sh - Annotate database entries
-Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A and using InterproScan with all included analyses.
+Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, and InterproScan with all included analyses. This step might take a long time (up to weeks)...
 
 ```bash
 nohup sh annotate.sh
