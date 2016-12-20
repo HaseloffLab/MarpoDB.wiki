@@ -310,3 +310,8 @@ echo "export PATH=$PATH:$INTERPRO" > ~/.paths
 ```
 
 Finally, you'll need to change some parameters in the interproscan.properties file to enable/disable the look-up table service, assign buffers and number of threads, etc...
+
+Next stop: [data compilation](https://github.com/HaseloffLab/MarpoDB/wiki/Data-compilation)
+
+--
+Any questions bp358[at]cam[dot]ac[dot]uk or md565[at]cam[dot]ac[dot]uk
