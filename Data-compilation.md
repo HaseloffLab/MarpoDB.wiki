@@ -18,7 +18,7 @@ First, place your genome file and transcriptome file in the `data` directory. Na
 Run the `map.sh`, assign number of threads that the script can use.
 ```bash
 cd $BASE
-nohup sh map.sh [NUMBER OF THREADS] &
+nohup sh map.sh [NUMBER_OF_THREADS] &
 ```
 Resulting files can be found in the `data/mapping` directory.
 
@@ -29,13 +29,15 @@ sh initialise.sh [DATABASE_NAME]
 ```
 
 ## annotate.sh - Annotate database entries
-Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, and InterproScan with all included analyses. This step might take a long time (up to weeks)...
+Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, and InterproScan with all included analyses. This step might take a long time (up to weeks). You'll need to assign number of threads, and coverage and identity threshold for blastp hits. We suggest using a minimum threshold for coverage of 20 and for identity of 35. 
+
+You should probably leave this running and go for a holiday in the meantime.
 
 ```bash
-nohup sh annotate.sh
-
+nohup sh annotate.sh [NUMBER_OF_THREADS] [COVERAGE_THRESHOLD] [IDENTITY_THRESHOLD]
 ```
-### Load annotations to database
+
+## Load annotations to database
 ```bash
 Load annotations...
 ```
