@@ -10,6 +10,6 @@ python server.py
 ## App description
 Here we provide a description of how the webapp is tied together, how the javascript is controlling the app behaviour and how the app connects to the database and passes the variables to the frontend.
 
-### PartsDB class
-### Flask and Jinja
+### Server.py - Flask & Jinja2 app
+Here is were all server requests are handled
 ### Javascript
