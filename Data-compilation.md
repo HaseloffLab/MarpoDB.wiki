@@ -1,29 +1,40 @@
-## Data compilation
+# Data compilation
 
-Four scripts are provided in the install directory to detach sections from possible issues that might arise: 
+Four scripts are provided in the `install` directory to detach sections from possible issues that might arise: 
 1 - map.sh
 2 - initialise.sh
 3 - annotate.sh
 4 - load.sh
 
-### Map.sh - Map protein-coding transcribed genes to genome 
-This script will run ORF prediction, then map those ORF-containing transcripts to the genome, and generate gene-features for each genomic loci. Four files will be generated in the data/mapping directory.
+```bash
+# Ensure you are in bash in the ENV
+bash
+```
 
-Point the map.sh script to the transcriptome and genome files, include a DATABASE name and the number of threads that the script can use.
+## map.sh - Map protein-coding transcribed genes to genome 
+This script will run ORF prediction, then map those ORF-containing transcripts to the genome, and generate gene-features for each genomic loci. Four files will be generated in the `data/mapping` directory. In the `map.sh` you might want to change thresholds for `coverage` and `identity` for the mapping step which, will depend on the quality of your data and if you are using a reference genome (different from the transcriptome for the accession you are using) for instance.
+
+First, place your genome file and transcriptome file in the `data` directory. Name them as `genome.fa` and `transcriptome.fa`.
+
+Run the `map.sh`, assign number of threads that the script can use.
 ```bash
 cd $BASE
-nohup sh addSequences.sh [TRANSCRIPTS FILE] [GENOME FILE] [DATABASE NAME] [NUMBER OF THREADS] &
+nohup sh map.sh [NUMBER OF THREADS] &
+```
+Resulting files can be found in the `data/mapping` directory.
+
+## initialise.sh - Load mapped sequences to database
+This will take the files generated in the previous step and submit them to the database `DATABASE_NAME`. Transcripts will be assigned database IDs and a `sequences.fa` file will be generated in the `temp` directory ready for performing annotations.
+```bash
+sh initialise.sh [DATABASE_NAME]
 ```
 
-### Load mapped sequences to database
-```bash
-initialize.sh
-```
+## annotate.sh - Annotate database entries
+Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A and using InterproScan with all included analyses.
 
-### Annotate
-Obtain database entries and perform annotation
 ```bash
-Do something
+nohup sh annotate.sh
+
 ```
 ### Load annotations to database
 ```bash
