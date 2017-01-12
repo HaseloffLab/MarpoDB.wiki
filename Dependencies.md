@@ -102,21 +102,20 @@ Now we'll download 3rd party databases and put them in the data/ directory
 ### Uniprot 
 (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
 
-You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. To do this go to http://www.uniprot.org/uniprot/#orgViewBy. Then, find you taxonomy level and click. Finally choose "Map to - UniProtKB" on the left side panel. Place the file in the data/Uniprot/ directory and rename it to uniprot.fasta .
+You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. Otherwise download the whole database but this will make posterior analyses extremely slow.
+Note the `Viridiplantae%20[33090]` filter in the `wget` script. You'll need to replace this for the appropriate filter which you can find in the Uniprot taxonomy filter.
 
 Otherwise just do:
 
 ```bash
 ## Uniprot (build your own taxonomy database or just download the whole thing)
 # (16Gb, 30Gb decompressed for Trembl and 85Mb for Swissprot)
+
+## Here we will use a taxonomy filter for "Viridiplantae [33090]"
 cd $DATA
-wget ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.fasta.gz
-wget ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz
-gunzip -dv uniprot_trembl.fasta.gz
-gunzip -dv uniprot_sprot.fasta.gz
-cat uniprot_sprot.fasta >> uniprot_trembl.fasta
-mv uniprot_trembl.fasta uniprot.fasta
-rm uniprot_sprot.fasta
+
+wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=yes&query=taxonomy:%22Viridiplantae%20[33090]%22&fil=&format=fasta&force=yes" -O uniprot.fasta.gz 
+gunzip uniprot.fasta.gz
 mkdir Uniprot
 mv uniprot.fasta Uniprot/
 ```
