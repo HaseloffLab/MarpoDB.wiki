@@ -103,7 +103,7 @@ Now we'll download 3rd party databases and put them in the data/ directory
 (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
 
 You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. Otherwise download the whole database but this will make posterior analyses extremely slow.
-We will use a `Viridiplantae%20[33090]` filter in the `wget` script. You'll need to replace each value for the appropriate ones which you can find in the Uniprot advanced search filter, i.e. Bacteria [2] would generate a `wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=yes&query=taxonomy:%22Bacteria%20[2]%22&fil=&format=fasta&force=yes" -O uniprot.fasta.gz`
+We will use a Viridiplantae [33090] taxonomy filter in the `wget` script. 
 
 For Viridiplantae:
 ```bash
@@ -117,6 +117,9 @@ gunzip uniprot.fasta.gz
 mkdir Uniprot
 mv uniprot.fasta Uniprot/
 ```
+For obtaining other filtered uniprot database just replace the Viridiplantae and the taxonomy ID in the wget script. You'll need to replace each value for the appropriate ones which you can find in the Uniprot advanced search filter. For instance, for Bacteria [2] the script would be:
+
+`wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=yes&query=taxonomy:%22Bacteria%20[2]%22&fil=&format=fasta&force=yes" -O uniprot.fasta.gz`
 
 ### Pfam-A 
 (check most recent release hmm version - http://pfam.xfam.org FTP tab)
