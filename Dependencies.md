@@ -105,8 +105,7 @@ Now we'll download 3rd party databases and put them in the data/ directory
 You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. Otherwise download the whole database but this will make posterior analyses extremely slow.
 We will use a `Viridiplantae%20[33090]` filter in the `wget` script. You'll need to replace each value for the appropriate ones which you can find in the Uniprot advanced search filter, i.e. Bacteria [2] would generate a `wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=yes&query=taxonomy:%22Bacteria%20[2]%22&fil=&format=fasta&force=yes" -O uniprot.fasta.gz`
 
-Otherwise just do:
-
+For Viridiplantae:
 ```bash
 ## Uniprot (build your own taxonomy database or just download the whole thing)
 # (16Gb, 30Gb decompressed for Trembl and 85Mb for Swissprot)
