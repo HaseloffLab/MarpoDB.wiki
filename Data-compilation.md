@@ -15,7 +15,6 @@ First, place your genome file and transcriptome file in the `data` directory. Na
 
 Run the `map.sh`, assign number of threads that the script can use.
 ```bash
-cd $BASE
 sh map.sh [NUMBER_OF_THREADS] &
 ```
 Resulting files can be found in the `data/mapping` directory.
