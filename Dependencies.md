@@ -8,7 +8,7 @@ A wrapper script for installing dependencies is provided in dependencies.sh, but
 bash
 # Go to install directory
 cd install
-nohup sh dependencies.sh [DATABASE_NAME]
+sh dependencies.sh [DATABASE_NAME]
 ```
 
 ## Step-by-step approach
@@ -221,6 +221,7 @@ export PYTHONPATH=${PYTHONPATH}:$PYTHONP
 echo "export PYTHONPATH=${PYTHONPATH}:$PYTHONP" > ~/.pypaths
 ```
 
+## Complicated libraries
 ### Splign and Compart 
 (NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI)
 ```bash
