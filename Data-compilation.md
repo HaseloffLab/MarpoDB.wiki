@@ -26,7 +26,7 @@ sh initialise.sh [DATABASE_NAME]
 ```
 
 ## annotate.sh - Annotate database entries
-Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, and InterproScan with all included analyses. This step might take a long time (up to weeks). You'll need to assign number of threads, and coverage and identity threshold for blastp hits. We suggest using a minimum threshold for coverage of 20 and for identity of 35. This will produce a couple of file in the `data/filtered` directory which contains the annotations for the entries in your database.
+Annotation will be performed by blastp against Uniprot, hmmscan against Pfam-A, and InterproScan with all included analyses. This step might take a long time (up to weeks). You'll need to assign number of threads, and coverage and identity threshold for blastp hits. We suggest using a minimum threshold for coverage of 20 and for identity of 35. This will produce a couple of files in the `data/filtered` directory which contains the annotations for the entries in your database.
 
 You should probably leave this running and go for a holiday in the meantime.
 
