@@ -221,7 +221,6 @@ export PYTHONPATH=${PYTHONPATH}:$PYTHONP
 echo "export PYTHONPATH=${PYTHONPATH}:$PYTHONP" > ~/.pypaths
 ```
 
-## Complicated libraries
 ### Splign and Compart 
 (NCBI tools - https://www.ncbi.nlm.nih.gov/Web/Newsltr/V14N2/splign.html. We are using a precompiled binary from NCBI)
 ```bash
