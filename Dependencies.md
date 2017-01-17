@@ -241,12 +241,13 @@ echo "Unless errors appeared, Splign and compart successfully installed"
 If splign complains about not being able to find libpcre.so.0 do:
 
 ```bash
+BINS=$(pwd)
 LIBPCRE=$(locate libpcre.so | head -1)		
 cp $LIBPCRE .								
 LIBPCRE=$(ls libpcre*)
 mv $LIBPCRE libpcre.so.0					
 export LD_LIBRARY_PATH=$BINS:$LD_LIBRARY_PATH
-echo "export LD_LIBRARY_PATH=$BINS:$LD_LIBRARY_PATH" ~/.ldpaths
+echo "export LD_LIBRARY_PATH=$BINS:$LD_LIBRARY_PATH" > ~/.ldpaths
 ```
 
 Lets check if splign works again:
