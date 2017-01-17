@@ -282,7 +282,7 @@ wget ftp://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.16-55.0/interproscan-5.16
 wget ftp://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.16-55.0/interproscan-5.16-55.0-64-bit.tar.gz.md5
 md5sum -c interproscan-5.16-55.0-64-bit.tar.gz.md5
 tar xvfzp interproscan-5.16-55.0-64-bit.tar.gz
-cd interproscan-5.16-55.0-64
+cd interproscan-5.16-55.0
 ```
 
 Now, decide if you want Panther models included, since they take quite a lot of space (15Gb)
