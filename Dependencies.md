@@ -45,8 +45,46 @@ cd data
 DATA=$(pwd)
 cd $BASE
 ```
+## Creating the virtual environment:
+
+### pip (python installer) and setting up virtualenv
+```bash
+# pip
+easy_install --user pip
+export PATH=$PATH:~/.local/bin
+echo "export PATH=$PATH:~/.local/bin" > ~/.paths
+pip install virtualenv --user
+virtualenv ~/ENV
+```
+Activating the virtualenv. This will be included in .bashrc so that every session loads the virtualenv. If this is not desired, then just do:
+- `deactivate` or just don't put it into .bashrc and run 
+- `source ~/ENV/bin/activate` every time you log in.
+
+```bash
+source ~/ENV/bin/activate
+# Inclding it into ~/.bashrc so that next session this is still loaded.
+echo "source ~/ENV/bin/activate" >> ~/.bashrc
+```
 
 ## Software:
+
+### Python libraries
+```bash
+# python libraries to ~/ENV virtualenvironment
+cd $BASE
+pip install -r requirements.txt
+
+```
+
+In case anything fails, go to the original source and read the documentation. Errors may be due to new releases or compilation errors but should be straightforward to determine.
+
+### PartsDB python library (from Github)
+```bash
+cd $SRC
+git clone https://github.com/HaseloffLab/PartsDB
+cd PartsDB
+pip install .
+```
 
 ### TransDecoder 
 (part of the Trinity pipeline by Brian Hass -https://github.com/TransDecoder/TransDecoder/releases)
@@ -132,42 +170,6 @@ mkdir Pfam
 mv Pfam-A.hmm Pfam/
 ```
 
-### pip (python installer) and setting up virtualenv
-```bash
-# pip
-easy_install --user pip
-export PATH=$PATH:~/.local/bin
-echo "export PATH=$PATH:~/.local/bin" > ~/.paths
-pip install virtualenv --user
-virtualenv ~/ENV
-```
-Activating the virtualenv. This will be included in .bashrc so that every session loads the virtualenv. If this is not desired, then just do:
-- `deactivate` or just don't put it into .bashrc and run 
-- `source ~/ENV/bin/activate` every time you log in.
-
-```bash
-source ~/ENV/bin/activate
-# Inclding it into ~/.bashrc so that next session this is still loaded.
-echo "source ~/ENV/bin/activate" >> ~/.bashrc
-```
-
-### Python libraries
-```bash
-# python libraries to ~/ENV virtualenvironment
-cd $BASE
-pip install -r requirements.txt
-
-```
-
-In case anything fails, go to the original source and read the documentation. Errors may be due to new releases or compilation errors but should be straightforward to determine.
-
-### PartsDB python library (from Github)
-```bash
-cd $SRC
-git clone https://github.com/HaseloffLab/PartsDB
-cd PartsDB
-pip install .
-```
 
 ## Problematic libraries and software
 
