@@ -2,7 +2,7 @@
 
 Here we provide instructions for installation, compilation and running of the server, including troubleshooting sections for "difficult" libraries and software.
 
-For the paper, see https://doi.org/10.1093/pcp/pcw201.
+For the publication, see https://doi.org/10.1093/pcp/pcw201.
 
 This Wiki is divided into three sections:
 
