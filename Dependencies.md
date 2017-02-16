@@ -1,17 +1,6 @@
 # Bioinformatics software and databases
 
-## Installation scripts
-A wrapper script for installing dependencies is provided in dependencies.sh, but if anything fails, try the step-by-step approach. Only parameter is database name.
-
-```bash
-# Ensure you are in bash
-bash
-# Go to install directory
-cd install
-sh dependencies.sh [DATABASE_NAME]
-```
-
-## Step-by-step approach
+## Setting up local environment
 
 Let's set up the directory structure and environmental path variables:
 
@@ -66,7 +55,18 @@ source ~/ENV/bin/activate
 echo "source ~/ENV/bin/activate" >> ~/.bashrc
 ```
 
-## Software:
+## Full blown installation script
+A wrapper script for installing dependencies is provided in dependencies.sh, but if anything fails, continue with the step-by-step approach. Only parameter is database name.
+
+```bash
+# Ensure you are in bash
+bash
+# Go to install directory
+cd install
+sh dependencies.sh [DATABASE_NAME]
+```
+
+## Step-by-step approach:
 
 ### Python libraries
 ```bash
