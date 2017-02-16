@@ -2,7 +2,7 @@
 
 ## Setting up local environment
 
-Let's set up the directory structure and environmental path variables:
+First, lets set up the directory structure and environmental path variables:
 
 ```bash
 #!/bin/bash
