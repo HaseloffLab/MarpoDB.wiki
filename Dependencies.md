@@ -138,9 +138,12 @@ cd $DATA
 
 ## Here we will use a taxonomy filter for "Viridiplantae [33090]"
 wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=yes&query=taxonomy:%22Viridiplantae%20[33090]%22&fil=&format=fasta&force=yes" -O uniprot.fasta.gz 
+## Here we will get the gene names for the filtered database
+wget "http://www.uniprot.org/uniprot/?sort=score&desc=&compress=no&query=taxonomy:%22Viridiplantae%20[33090]%22%20AND%20existence:%22evidence%20at%20protein%20level%22%20OR%20existence:%22evidence%20at%20transcript%20level%22&fil=&format=tab&force=yes&columns=id,protein%20names,genes(PREFERRED),genes(ALTERNATIVE),genes(OLN),organism" -O uniprot.info
 gunzip uniprot.fasta.gz
 mkdir Uniprot
 mv uniprot.fasta Uniprot/
+mv uniprot.info Uniprot/
 ```
 For obtaining other filtered uniprot database just replace the Viridiplantae and the taxonomy ID in the wget script. You'll need to replace each value for the appropriate ones which you can find in the Uniprot advanced search filter. For instance, for Bacteria [2] the script would be:
 
