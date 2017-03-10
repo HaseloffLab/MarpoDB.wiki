@@ -128,7 +128,7 @@ Now we'll download 3rd party databases and put them in the data/ directory
 (TreMBLe and Swissprot - http://www.uniprot.org/downloads)
 
 You might want to include taxonomy filters for obtaining sequences to a specific taxonomy level for you organism and download only those sequences. Otherwise download the whole database but this will make posterior analyses extremely slow.
-We will use a Viridiplantae [33090] taxonomy filter in the `wget` script. 
+We will use a Viridiplantae [33090] taxonomy filter in the `wget` script. Also, we will get the gene name/protein name information for the filtered database.
 
 For Viridiplantae:
 ```bash
